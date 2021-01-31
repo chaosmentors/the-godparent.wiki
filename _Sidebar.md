@@ -1,3 +1,3 @@
-- [Terminology](wiki/Terminilogy)
+- [Terminology](wiki/Terminology)
 - [Specifications](wiki/Specifications)
 
