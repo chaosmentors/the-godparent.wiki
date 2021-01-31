@@ -29,6 +29,6 @@ management of communication between the organisers and the participants.
 
 ## Further information
 
-- [Terminology](wiki/Terminology.md)
-- [Specifications](wiki/Specifications.md)
+- [Terminology](wiki/Terminology)
+- [Specifications](wiki/Specifications)
 
