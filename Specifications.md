@@ -7,23 +7,23 @@
 The *godparent* needs a specific set of features, that are required for it to
 work. 
 
-- [Start Page](wiki/Startpage)
-- [User registration and profile maintenance](wiki/UserProfile)
-- [Godmother registration and profile maintenance](wiki/GodmotherProfile)
-- [Matching Sheet](wiki/Matching)
-- [Sending E-Mails](wiki/Email)
-- [Imprint/Privacy Statement](wiki/Privacy)
+- [Start Page](Startpage)
+- [User registration and profile maintenance](UserProfile)
+- [Godmother registration and profile maintenance](GodmotherProfile)
+- [Matching Sheet](Matching)
+- [Sending E-Mails](Email)
+- [Imprint/Privacy Statement](Privacy)
 
 ## Optional Features
 
 The features listed here would be good to have, but are not necessary for
 fulfilling the software's purpose.
 
-- [Configuration Page](wiki/Config)
-- [Contact Form](wiki/Contact)
+- [Configuration Page](Config)
+- [Contact Form](Contact)
 
 ## Design
 
-- [Database](wiki/Database)
-- [Layout](wiki/Layout)
-- [Corporate Design](wiki/Corporate)
+- [Database](Database)
+- [Layout](Layout)
+- [Corporate Design](Corporate)
