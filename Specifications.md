@@ -7,6 +7,7 @@
 The *godparent* needs a specific set of features, that are required for it to
 work. 
 
+- [Start Page](wiki/Startpage)
 - [User registration and profile maintenance](wiki/UserProfile)
 - [Godmother registration and profile maintenance](wiki/GodmotherProfile)
 - [Matching Sheet](wiki/Matching)
