@@ -25,5 +25,6 @@ fulfilling the software's purpose.
 ## Design
 
 - [Database](Database)
+- [Software Architecture](Architecture)
 - [Layout](Layout)
 - [Corporate Design](Corporate)
