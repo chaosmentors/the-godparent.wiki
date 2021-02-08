@@ -6,4 +6,4 @@ As such:
 - In the future, we can consider making the application "skin-able"
 - For ease of deployment, The GodParent should be deployable with Docker
 - Optionally, database services and Reverse Proxy containers may be deployable using Docker Compose
-- Email List configuration should be generic and configurable
+- SMTP configuration should be optional, configurable, and not dependent on our specific implementation
