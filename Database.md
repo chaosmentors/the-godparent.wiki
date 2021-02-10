@@ -14,10 +14,10 @@ registered in the system.
 | Column Name     | Type          | Parameters           | Comment             |
 | --------------- | ------------- | -------------------- | ------------------- |
 | rowid           | INTEGER       | PRIMARY KEY, UNIQUE  | Autocreated in SQLite |
-| created_on      | INTEGER       | NOT NULL             | the creation date   |
+| created_on      | TEXT          | NOT NULL             | the creation date   |
 | description     | TEXT          |                      | the user's self description |
 | email           | TEXT          | UNIQUE, INDEX        | user's email address|
-| last_modified_on| INTEGER       | NOT NULL             | the date of the last modification |
+| last_modified_on| TEXT          | NOT NULL             | the date of the last modification |
 | nickname        | TEXT          |                      | Chosen user name    |
 | password_hash   | TEXT          |                      | the hashed password |
 | pronoun         | TEXT          |                      | Selected pronoun    |
@@ -33,8 +33,8 @@ that mark their interests.
 | Column Name     | Type          | Parameters           | Comment             |
 | --------------- | ------------- | -------------------- | ------------------- |
 | rowid           | INTEGER       | PRIMARY KEY, UNIQUE  | Autocreated in SQLite |
-| created_on      | INTEGER       | NOT NULL             | Date of creation    |
-| last_modified_on| INTEGER       | NOT NULL             | Last modified date  |
+| created_on      | TEXT          | NOT NULL             | Date of creation    |
+| last_modified_on| TEXT          | NOT NULL             | Last modified date  |
 | name            | TEXT          | UNIQUE               | A tag for short info|
 
 ## PersonTag
@@ -43,8 +43,8 @@ Connects a tag and a person
 | Column Name     | Type          | Parameters           | Comment             |
 | --------------- | ------------- | -------------------- | ------------------- |
 | rowid           | INTEGER       | PRIMARY KEY, UNIQUE  | Autocreated in SQLite |
-| created_on      | INTEGER       | NOT NULL             | Date of creation    |
-| last_modified_on| INTEGER       | NOT NULL             | Last modified date  |
+| created_on      | TEXT          | NOT NULL             | Date of creation    |
+| last_modified_on| TEXT          | NOT NULL             | Last modified date  |
 | person_id       | INTEGER       | FOREIGN KEY          | foreign key to Person |
 | tag_id          | INTEGER       | FOREIGN KEY          | foreign key to Tag    |
 
@@ -56,8 +56,8 @@ Allows a status history for the status a person went through.
 | Column Name     | Type          | Parameters           | Comment             |
 | --------------- | ------------- | -------------------- | ------------------- |
 | rowid           | INTEGER       | PRIMARY KEY, UNIQUE  | Autocreated in SQLite |
-| created_on      | INTEGER       | NOT NULL, INDEX      | Date of creation    |
-| last_modified_on| INTEGER       | NOT NULL             | Last modified date  |
+| created_on      | TEXT          | NOT NULL, INDEX      | Date of creation    |
+| last_modified_on| TEXT          | NOT NULL             | Last modified date  |
 | person_id       | INTEGER       | FOREIGN KEY          | Foreign Key to Person |
 | status          | INTEGER       | INDEX                | The current status value |
 
@@ -68,6 +68,8 @@ Stores the verification code
 | Column Name     | Type          | Parameters           | Comment             |
 | --------------- | ------------- | -------------------- | ------------------- |
 | rowid           | INTEGER       | PRIMARY KEY, UNIQUE  | Autocreated in SQLite |
+| created_on      | TEXT          | NOT NULL, INDEX      | Date of creation    |
+| last_modified_on| TEXT          | NOT NULL             | Last modified date  |
 | person_id       | INTEGER       | FOREIGN KEY, UNIQUE  | foreign key to person |
 | verification_token | TEXT       | UNIQUE, INDEX        | guid for verification |
 
