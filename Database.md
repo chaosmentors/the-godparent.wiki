@@ -1,75 +1,78 @@
-> Version 0.1.21041.1 \
+> Version 0.1.21101.1 \
 > Created by [famaniel](https://github.com/famaniel) \
 > Last modified by [famaniel](https://github.com/famaniel)
 
-## Schema
-Describes the database schema used to store persistent information about the
-users.
+## Embedded Sql
 
-## Person
+Interaction with the database is a core element of any web-app.
+Usually, the SQL-code is passed in form of a string. This often leads to
+unreadable code, and SQL-Queries that are hard to test. 
 
-The key data point in the schema is the person. A person is anyone who is
-registered in the system. 
+The class ~~~embeddedsql.Reader~~~ allows to access SQL data from a file. 
+To do this, the class is initialised with a namespace (default is 'database/sql').
 
-| Column Name     | Type          | Parameters           | Comment             |
-| --------------- | ------------- | -------------------- | ------------------- |
-| rowid           | INTEGER       | PRIMARY KEY, UNIQUE  | Autocreated in SQLite |
-| created_on      | TEXT          | NOT NULL             | the creation date   |
-| description     | TEXT          |                      | the user's self description |
-| email           | TEXT          | UNIQUE, INDEX        | user's email address|
-| last_modified_on| TEXT          | NOT NULL             | the date of the last modification |
-| nickname        | TEXT          |                      | Chosen user name    |
-| password_hash   | TEXT          |                      | the hashed password |
-| pronoun         | TEXT          |                      | Selected pronoun    |
-| random_id       | TEXT          | INDEX                | A guid used in links|
-| role            | INTEGER       | NOT NULL             | The user's role 0 = none; 1 = mentee; 2 = mentor |
+The class has a @property for every sql file in that namespace. This allows
+accessesing the SQL code via a property, and parse any parameters to it with the
+~~~format()~~~ function.
 
+For example, a file ~~~get_person_name.sql~~~ reads the first an last name of a
+person.
 
-## Tag
+```SQL
+DECLARE @person_id INTEGER = {};
 
-The *Tag* table stores unique tags, that a person can use to define keywords
-that mark their interests. 
+SELECT
+     [first_name]
+    ,[last_name]
+FROM
+    [Person]
+WHERE
+    [person_id] = @person_id
+```
 
-| Column Name     | Type          | Parameters           | Comment             |
-| --------------- | ------------- | -------------------- | ------------------- |
-| rowid           | INTEGER       | PRIMARY KEY, UNIQUE  | Autocreated in SQLite |
-| created_on      | TEXT          | NOT NULL             | Date of creation    |
-| last_modified_on| TEXT          | NOT NULL             | Last modified date  |
-| name            | TEXT          | UNIQUE               | A tag for short info|
+The reader class contains a property for that
 
-## PersonTag
-Connects a tag and a person
+```python
 
-| Column Name     | Type          | Parameters           | Comment             |
-| --------------- | ------------- | -------------------- | ------------------- |
-| rowid           | INTEGER       | PRIMARY KEY, UNIQUE  | Autocreated in SQLite |
-| created_on      | TEXT          | NOT NULL             | Date of creation    |
-| last_modified_on| TEXT          | NOT NULL             | Last modified date  |
-| person_id       | INTEGER       | FOREIGN KEY          | foreign key to Person |
-| tag_id          | INTEGER       | FOREIGN KEY          | foreign key to Tag    |
+# Defines an SQL reader that will read sql commands from a resource.
+# This makes sure python and SQL code stay separated.
+class Reader():
+    def __init__(self, namespace='database/sql'):
+        """! Creates a new Reader
+        @param namespace The namespace to use. Default is 'sql'        
+        """
+        self._namespace = namespace
 
+    def __get_caller_name(self):
+        """! Retruns the name of the calling function
+        @return Name of the caller.
+        """
+        return sys._getframe(1).f_code.co_name
 
-## Status
+    def __get_resource(self, name):
+        """! Returns a resource
+        @param name Name of the sql resource to find.
+        @return The sql string, when the resource was found.
+        """
+        with current_app.open_resource(f"{self._namespace}/{name}.sql") as f:
+            return f.read().decode('utf8')
 
-Allows a status history for the status a person went through.
+    @property
+    def get_person_name(self):
+        return self.__get_resource(self.__get_caller_name())
+```
 
-| Column Name     | Type          | Parameters           | Comment             |
-| --------------- | ------------- | -------------------- | ------------------- |
-| rowid           | INTEGER       | PRIMARY KEY, UNIQUE  | Autocreated in SQLite |
-| created_on      | TEXT          | NOT NULL, INDEX      | Date of creation    |
-| last_modified_on| TEXT          | NOT NULL             | Last modified date  |
-| person_id       | INTEGER       | FOREIGN KEY          | Foreign Key to Person |
-| status          | INTEGER       | INDEX                | The current status value |
+The SQL code can be accessed in any part of the code:
 
-## Verification code
+```python
+from database import embeddedsql
 
-Stores the verification code
+sql = embeddedsql.Reader()
 
-| Column Name     | Type          | Parameters           | Comment             |
-| --------------- | ------------- | -------------------- | ------------------- |
-| rowid           | INTEGER       | PRIMARY KEY, UNIQUE  | Autocreated in SQLite |
-| created_on      | TEXT          | NOT NULL, INDEX      | Date of creation    |
-| last_modified_on| TEXT          | NOT NULL             | Last modified date  |
-| person_id       | INTEGER       | FOREIGN KEY, UNIQUE  | foreign key to person |
-| verification_token | TEXT       | UNIQUE, INDEX        | guid for verification |
+# ...
+ 
+# retrieves the data from Person for the row with id 123
+name = db.execute(sql.get_person_name).format(123)
+```
+
 

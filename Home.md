@@ -31,4 +31,4 @@ management of communication between the organisers and the participants.
 
 - [Terminology](wiki/Terminology)
 - [Specifications](wiki/Specifications)
-
+- [Documentation](wiki/Documentation)
