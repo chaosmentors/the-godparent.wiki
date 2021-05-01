@@ -1,4 +1,4 @@
-> Version 0.1.21121.1 \
+> Version 0.1.21121.2 \
 > Created by [famaniel](https://github.com/famaniel) \
 > Last modified by [famaniel](https://github.com/famaniel)
 
@@ -43,6 +43,15 @@ so on following calls, only those scripts that weren't already executed are crea
 
 This system allows agile development of the project, without having to recreate the entire database.
 It also allows for major changes in the setup of already running installations.
+
+The script can contain any valid SQLite code. To show in informational message, when the script is run,
+insert a comment that begins with the word *-- INFO:* anywhere in your script.
+
+```SQL
+-- INFO: My personal comment
+```
+
+Everything after the word *INFO:* will be printed on screen when the script runs.
 
 ## Embedded Sql
 
