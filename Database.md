@@ -1,6 +1,48 @@
-> Version 0.1.21101.1 \
+> Version 0.1.21121.1 \
 > Created by [famaniel](https://github.com/famaniel) \
 > Last modified by [famaniel](https://github.com/famaniel)
+
+## Creating and updating a database
+
+The underlying database management system is [SQLite](https://sqlite.org/index.html).
+In order to automate as much of the development process as possible, the
+projects allows a simple way to create, initialize and update the database,
+using [Flask](https://flask.palletsprojects.com/en/1.1.x/).
+Flask offers a very simple way of initializing a database, by defining and calling
+an init command. The command is called from the command line. To make things easier, and
+provide all necessary parameters, the project comes with a simple script that calls the
+init command. It can be called from the command line by running the script ```flask_init```.
+
+```bash
+cd the-godparent
+./flask_init
+```
+
+The script will call flasks own ```init``` command, which will perform the following tasks:
+
+- Check if a database exists, and create it if necessary.
+- Create a table called version, if not exists.
+- Look inside the ```src/database/schema``` folder and execute all update scripts, that haven't been
+  executed yet, in order.
+
+This way, everytime ```flask_init``` is called, all changes on the database, since the last
+call of the command, are applied.
+
+### How to create an init script
+
+Init scripts, which will be executed when ```flask_init``` is called, are created in the
+```src/database/schema``` folder. The file must start with a version number of a the
+following form:
+
+```yyyy-ddd-nn```
+
+Here, *yyyy* is the year with four digits, *ddd* is the number of the current day in the year,
+e.g *032* for 1st February. The last two digits *nn* are a number that starts with 1, and will
+be counted up with every consecutive check in. This version number is stored in the database,
+so on following calls, only those scripts that weren't already executed are created.
+
+This system allows agile development of the project, without having to recreate the entire database.
+It also allows for major changes in the setup of already running installations.
 
 ## Embedded Sql
 
