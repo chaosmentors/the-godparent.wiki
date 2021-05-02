@@ -15,4 +15,5 @@ web server such as [nginx](https://nginx.org/en/) or [apache](https://apache.org
 - [Installation](Installation)
     * [Python version](https://github.com/chaosmentors/the-godparent/wiki/Installation#python-version)
     * [Dependencies](https://github.com/chaosmentors/the-godparent/wiki/Installation#dependencies)
+    * [Configuration](https://github.com/chaosmentors/the-godparent/wiki/Installation#configuration)
 - [The Database](Database)

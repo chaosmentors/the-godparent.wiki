@@ -25,3 +25,19 @@ and added features. The dependencies are as follows:
   create WSGI compatible applications.
 - [Jinja >=2.11](https://jinja.palletsprojects.com/en/2.11.x/): A template
   processor for Python.
+
+## Configuration
+
+The service is configured through a configuration file, named ```config.json```.
+
+This file contains the basic configuration parameters. It has to be stored in
+the instance folder of the currently running instance. 
+
+### Configuration parameters
+
+#### ```SECRET_KEY```
+The ```SECRET_KEY``` value is a string, that is used by the system to create
+tokens and protect forms from [Cross-site request forgery](https://en.wikipedia.org/wiki/Cross-site_request_forgery) 
+The secret key must be set to an individual value, which must not be known to
+anyone on the outside. Therefore the instance folder should never be accessible
+through calls of the web site.
