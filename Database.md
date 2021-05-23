@@ -1,6 +1,6 @@
 > Version 0.1.21144.1 \
 > Created by [famaniel](https://github.com/famaniel) \
-> Last modified by [famaniel](https://github.com/famaniel)
+> Last modified by [orcas-jali](https://github.com/orcas-jali)
 
 ## Creating and updating a database
 
