@@ -1,4 +1,4 @@
-> Version 0.1.21144.1 \
+> Version 0.1.21213.1 \
 > Created by [famaniel](https://github.com/famaniel) \
 > Last modified by [famaniel](https://github.com/famaniel)
 
@@ -25,6 +25,8 @@ and added features. The dependencies are as follows:
   Simplified front end for integrating SQLAlchemy into Flask.
 - [Flask-Migrate >= 3.0.0](https://flask-migrate.readthedocs.io/en/latest/index.html): ORM migration
   framework for updating Flask-SQLAlchemy based databases.
+- [Flask-Table >= 0.5.1](https://flask-table.readthedocs.io/en/stable/): A table
+  renderer for Flask.
 - [Alembic >= 1.6.2](https://alembic.sqlalchemy.org/en/latest/): Database
   migration tool, that is a dependency of flask-migrate. 
 - [Flask-Login >= 0.5](https://flask-login.readthedocs.io/en/latest/): A login
@@ -37,6 +39,7 @@ and added features. The dependencies are as follows:
   create WSGI compatible applications.
 - [Jinja >=2.11](https://jinja.palletsprojects.com/en/2.11.x/): A template
   processor for Python.
+
 
 ## Configuration
 
